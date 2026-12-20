@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="STEIN AG - İşletmeler için modern dijital çözümler.">
+<title>STEIN AG | Dijital Çözümler</title>
+
+<style>
+:root {
+  --bg: #111310;
+  --surface: #1b1e19;
+  --text: #f3f3ed;
+  --muted: #a6aaa1;
+  --accent: #cbd5bd;
+  --border: #30352e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1160px, 88%);
+  margin: auto;
+}
+
+header {
+  height: 82px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(17,19,16,.96);
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: white; }
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 1.04;
+  letter-spacing: -4px;
+  margin: 24px 0;
+}
+
+h1 span { color: var(--accent); }
+
+.hero p {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #171a15;
+}
+
+.button:hover { transform: translateY(-3px); }
+
+section {
+  padding: 100px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 15px 0 25px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 30px;
+  min-height: 230px;
+}
+
+.service small {
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.service h3 {
+  font-size: 21px;
+  margin-top: 40px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.about p { color: var(--muted); }
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.process-item {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.process-item strong { color: var(--accent); }
+
+.process-item p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact {
+  background: var(--accent);
+  color: #171a15;
+  padding: 65px;
+}
+
+.contact .eyebrow { color: #53604b; }
+
+.contact p {
+  max-width: 550px;
+  color: #485044;
+}
+
+.contact .button {
+  background: #171a15;
+  color: white;
+  border-color: #171a15;
+  margin-top: 15px;
+}
+
+footer {
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+@media(max-width: 750px) {
+  .nav-links { gap: 12px; font-size: 12px; }
+  .services { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 20px; }
+  .process { grid-template-columns: 1fr 1fr; }
+  .contact { padding: 35px 25px; }
+  section { padding: 75px 0; }
+}
+
+@media(max-width: 480px) {
+  .nav-links { display: none; }
+  .process { grid-template-columns: 1fr; }
+  h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#" class="logo">STEIN<span> AG</span></a>
+
+    <div class="nav-links">
+      <a href="#services">Hizmetler</a>
+      <a href="#about">Hakkımızda</a>
+      <a href="#process">Çalışma Süreci</a>
+      <a href="#contact">İletişim</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Dijital Çözümler · Yeni Bir Bakış Açısı</div>
+
+    <h1>
+      İşinizi geleceğe<br>
+      <span>taşıyan çözümler.</span>
+    </h1>
+
+    <p>
+      İşletmelerin dijital dünyada daha güçlü bir yer edinmesi için
+      ihtiyaç odaklı, modern ve sürdürülebilir çözümler geliştiriyoruz.
+    </p>
+
+    <div class="buttons">
+      <a href="#contact" class="button primary">Bizimle İletişime Geçin ↗</a>
+      <a href="#services" class="button">Hizmetlerimizi Keşfedin</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">01 / Hizmetlerimiz</div>
+    <h2 class="section-title">İhtiyacınıza uygun<br>doğru çözümler.</h2>
+
+    <p class="section-description">
+      Her işletmenin ihtiyaçları farklıdır. Bu nedenle standart
+      paketler yerine işletmenize uygun çözümler sunuyoruz.
+    </p>
+
+    <div class="services">
+
+      <article class="service">
+        <small>01 — WEB DESIGN</small>
+        <h3>Web Tasarımı</h3>
+        <p>
+          İşletmenizi dijital ortamda temsil eden modern,
+          mobil uyumlu ve kullanıcı dostu web siteleri.
+        </p>
+      </article>
+
+      <article class="service">
+        <small>02 — DIGITAL VISIBILITY</small>
+        <h3>Dijital Görünürlük</h3>
+        <p>
+          İşletmenizin çevrim içi varlığını güçlendirmeye
+          yönelik dijital düzenlemeler ve çözümler.
+        </p>
+      </article>
+
+      <article class="service">
+        <small>03 — AUTOMATION</small>
+        <h3>Dijital Araçlar</h3>
+        <p>
+          İş süreçlerini kolaylaştıran basit araçlar,
+          entegrasyonlar ve otomasyon sistemleri.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+
+    <div>
+      <div class="eyebrow">02 / Hakkımızda</div>
+      <h2 class="section-title">
+        Önce ihtiyacınızı<br>anlıyoruz.
+      </h2>
+    </div>
+
+    <div>
+      <p>
+        STEIN AG olarak dijital çözümleri yalnızca bir hizmet
+        olarak değil, işletmelerin gelişimini destekleyen
+        bir araç olarak görüyoruz.
+      </p>
+
+      <p>
+        Çalışmaya başlamadan önce işletmenizin ihtiyaçlarını,
+        hedeflerini ve beklentilerini analiz ediyoruz.
+      </p>
+
+      <p>
+        Ardından çözüm önerimizi, çalışma kapsamını,
+        teslim süresini ve ücretlendirmeyi açıkça paylaşıyoruz.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="eyebrow">03 / Çalışma Sürecimiz</div>
+    <h2 class="section-title">Şeffaf ve planlı<br>bir süreç.</h2>
+
+    <div class="process">
+
+      <div class="process-item">
+        <strong>01</strong>
+        <h3>Analiz</h3>
+        <p>İhtiyaçlarınızı ve hedeflerinizi belirliyoruz.</p>
+      </div>
+
+      <div class="process-item">
+        <strong>02</strong>
+        <h3>Teklif</h3>
+        <p>Uygun çözümü ve çalışma koşullarını sunuyoruz.</p>
+      </div>
+
+      <div class="process-item">
+        <strong>03</strong>
+        <h3>Geliştirme</h3>
+        <p>Onayınız doğrultusunda çalışmaya başlıyoruz.</p>
+      </div>
+
+      <div class="process-item">
+        <strong>04</strong>
+        <h3>Teslim</h3>
+        <p>Testleri tamamlayıp çalışmayı teslim ediyoruz.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact">
+      <div class="eyebrow">04 / İletişim</div>
+      <h2 class="section-title">İşletmeniz için<br>neler yapabiliriz?</h2>
+      <p>
+        İhtiyacınızı ve beklentilerinizi bize anlatın.
+        Size uygun çözümü birlikte değerlendirelim.
+      </p>
+
+      <!-- Gerçek iletişim adresi eklendiğinde bağlantı güncellenecek. -->
+      <a href="#" class="button">İletişim Bilgileri Yakında</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <strong class="logo">STEIN<span> AG</span></strong>
+    <span>© 2026 STEIN AG · Tüm hakları saklıdır.</span>
+    <span>Dijital çözümler, doğru ihtiyaçlarla başlar.</span>
+  </div>
+</footer>
+
+</body>
+</html>
