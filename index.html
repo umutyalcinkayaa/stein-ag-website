@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -19,7 +20,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -31,13 +31,14 @@ body {
 }
 
 body.menu-open { overflow: hidden; }
-
 a { color: inherit; text-decoration: none; }
 
 .container {
   width: min(1160px, 88%);
   margin: auto;
 }
+
+/* HEADER */
 
 header {
   height: 78px;
@@ -116,6 +117,8 @@ nav {
 
 .menu-panel a:hover { color: var(--accent); }
 
+/* HERO */
+
 .hero {
   min-height: 590px;
   display: flex;
@@ -168,6 +171,8 @@ h1 span { color: var(--accent); }
 
 .button:hover { transform: translateY(-3px); }
 
+/* GENERAL SECTIONS */
+
 section {
   padding: 85px 0;
   border-bottom: 1px solid var(--border);
@@ -186,6 +191,8 @@ section {
   max-width: 620px;
   margin-bottom: 35px;
 }
+
+/* SERVICES */
 
 .services {
   display: grid;
@@ -216,6 +223,8 @@ section {
   font-size: 14px;
 }
 
+/* ABOUT */
+
 .about {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -223,6 +232,8 @@ section {
 }
 
 .about p { color: var(--muted); }
+
+/* PROCESS */
 
 .process {
   display: grid;
@@ -242,7 +253,7 @@ section {
   font-size: 14px;
 }
 
-/* PORTFÖY */
+/* PORTFOLIO */
 
 .projects {
   display: grid;
@@ -254,6 +265,12 @@ section {
   background: var(--surface);
   border: 1px solid var(--border);
   overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: #78836f;
 }
 
 .project-preview {
@@ -264,6 +281,8 @@ section {
   align-items: center;
   justify-content: center;
 }
+
+/* NOIR PREVIEW */
 
 .noir-preview {
   width: 100%;
@@ -295,6 +314,34 @@ section {
   color: #aaa;
   font-size: 10px;
   letter-spacing: 2px;
+}
+
+/* SOFTWARE PROJECT PREVIEWS */
+
+.project-mark {
+  width: 100%;
+  min-height: 195px;
+  border: 1px solid #41483d;
+  background: #171a15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.project-mark strong {
+  color: var(--accent);
+  font-size: clamp(25px, 4vw, 38px);
+  letter-spacing: 3px;
+}
+
+.project-mark small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 12px;
 }
 
 .project-content { padding: 25px; }
@@ -329,6 +376,20 @@ section {
   font-size: 11px;
 }
 
+.project-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--accent);
+  font-size: 13px;
+  border-bottom: 1px solid #89977f;
+  padding-bottom: 5px;
+  transition: .2s;
+}
+
+.project-link:hover { color: white; }
+
+/* CONTACT */
+
 .contact {
   background: var(--accent);
   color: #171a15;
@@ -360,6 +421,8 @@ section {
   color: #171a15;
 }
 
+/* FOOTER */
+
 footer {
   padding: 27px 0;
   color: var(--muted);
@@ -373,10 +436,17 @@ footer {
   flex-wrap: wrap;
 }
 
+/* RESPONSIVE */
+
 @media(max-width: 750px) {
-  .about { grid-template-columns: 1fr; gap: 15px; }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
   .process { grid-template-columns: 1fr 1fr; }
   .projects { grid-template-columns: 1fr; }
+
   section { padding: 65px 0; }
   .contact { padding: 35px 25px; }
 }
@@ -457,7 +527,21 @@ footer {
 
     <div>
       <p>
-        Biz Gaziantep merkezli teknolojiye ilgi duyan aynı zamanda güncel teknolojiyi takip eden bir inovasyon ekibiyiz. 2025 Yılından beri web sitesi oluşturma, geliştirme, bakım ve onarım alanlarında çalışmalar yürütmüş aynı zamanda bazı otomasyonlar, mühendislik programı ve veri giriş çıkış analizi gibi programlar yapmış ve bunlar üzerinde geliştirmelere devam etmekteyiz. Amacımız herkesin teknolojiyi en verimli ve güncel olarak kullanabilmesi. STEIN AG olarak değişime güç veriyor ve dijital çözümleri yalnızca bir hizmet olarak değil, işletmelerin gelişimini destekleyen bir araç olarak görüyoruz. Sizler için önce işletmenizin dijital ihtiyaçlarını, hedeflerini ve beklentilerinizi analiz ediyoruz ve sizlere yardımcı oluyoruz.
+        Biz Gaziantep merkezli, teknolojiye ilgi duyan ve güncel
+        teknolojileri takip eden bir ekibiz. 2025 yılından beri web
+        sitesi oluşturma, geliştirme, bakım ve onarım alanlarında
+        çalışmalar yürütüyoruz. Bunun yanında otomasyonlar,
+        mühendislik programları ve veri giriş-çıkış analizi gibi
+        yazılım projeleri üzerinde de çalışıyoruz.
+
+        Amacımız teknolojiyi herkesin en verimli ve güncel şekilde
+        kullanabilmesine katkı sağlamak. STEIN AG olarak değişime
+        güç veriyor ve dijital çözümleri yalnızca bir hizmet olarak
+        değil, işletmelerin gelişimini destekleyen bir araç olarak
+        görüyoruz.
+
+        Her projede öncelikle ihtiyaçları, hedefleri ve beklentileri
+        analiz ediyor; ardından işletmeye uygun çözümler geliştiriyoruz.
       </p>
     </div>
 
@@ -510,7 +594,7 @@ footer {
         <h3>Bakım ve Onarım</h3>
         <p>
           Oluşturduğumuz web siteleri, otomasyonlar ve programların
-          talebiniz doğrultusunda aylık bakım ve onarım işlemlerini
+          talebiniz doğrultusunda bakım ve onarım işlemlerini
           takip ediyor, oluşan teknik sorunlara müdahale ediyoruz.
         </p>
         <p>
@@ -539,8 +623,9 @@ footer {
 
     <div class="projects">
 
-      <article class="project">
+      <!-- NOIR BARBER STUDIO -->
 
+      <article class="project">
         <div class="project-preview">
           <div class="noir-preview">
             <small>BARBER STUDIO</small>
@@ -567,15 +652,116 @@ footer {
             <span>Responsive Design</span>
           </div>
         </div>
+      </article>
 
+      <!-- NETWORK TRAFFIC GUARD -->
+
+      <article class="project">
+        <div class="project-preview">
+          <div class="project-mark">
+            <strong>NETWORK</strong>
+            <small>TRAFFIC GUARD</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">SOFTWARE PROJECT</div>
+          <h3>Network Traffic Guard</h3>
+
+          <p>
+            Ağ trafiğini izlemek ve olağan dışı trafik
+            durumlarını tespit etmeye yardımcı olmak amacıyla
+            geliştirilen Python tabanlı güvenlik projesi.
+          </p>
+
+          <div class="tags">
+            <span>Python</span>
+            <span>Psutil</span>
+            <span>Network Monitoring</span>
+            <span>Cyber Security</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/umutyalcinkayaa/network-traffic-guard"
+             target="_blank" rel="noopener noreferrer">
+            GitHub'da İncele ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- BEAM DEFLECTION ANALYSIS -->
+
+      <article class="project">
+        <div class="project-preview">
+          <div class="project-mark">
+            <strong>BEAM</strong>
+            <small>DEFLECTION ANALYSIS</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">ENGINEERING SOFTWARE</div>
+          <h3>Beam Deflection Analysis</h3>
+
+          <p>
+            Mühendislik hesaplamaları için geliştirilen bu
+            Python projesi; kiriş sehimini, eğilme momentini
+            ve kesme kuvvetini hesaplamaya, sonuçları grafiklerle
+            görselleştirmeye yardımcı olur.
+          </p>
+
+          <div class="tags">
+            <span>Python</span>
+            <span>NumPy</span>
+            <span>Matplotlib</span>
+            <span>Engineering</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/umutyalcinkayaa/Beam-Deflection-Analysis"
+             target="_blank" rel="noopener noreferrer">
+            GitHub'da İncele ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- NETWORK PACKET SNIFFER TOOL -->
+
+      <article class="project">
+        <div class="project-preview">
+          <div class="project-mark">
+            <strong>PACKET</strong>
+            <small>NETWORK ANALYSIS TOOL</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">NETWORK ANALYSIS</div>
+          <h3>Network Packet Sniffer Tool</h3>
+
+          <p>
+            Yetkili test ve laboratuvar ortamlarında ağ
+            paketlerini incelemek ve TCP trafiğini analiz
+            etmek amacıyla geliştirilen Python tabanlı
+            bir ağ analiz projesi.
+          </p>
+
+          <div class="tags">
+            <span>Python</span>
+            <span>Socket</span>
+            <span>TCP</span>
+            <span>Network Analysis</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/umutyalcinkayaa/network-packet-sniffer-tool"
+             target="_blank" rel="noopener noreferrer">
+            GitHub'da İncele ↗
+          </a>
+        </div>
       </article>
 
     </div>
-
-    <p class="section-description" style="margin-top:25px;">
-      Yeni projeler tamamlandıkça bu bölüm güncellenecektir.
-    </p>
-
   </div>
 </section>
 
@@ -629,8 +815,8 @@ footer {
       </h2>
 
       <p>
-        Projeleriniz hakkında bilgi ve iş birliği talepleriniz
-        için bizimle iletişime geçebilirsiniz.
+        Projeleriniz hakkında bilgi almak ve yeni projeler oluşturmak
+        için bizimle iletişime geçmekten çekinmeyin.
       </p>
 
       <div class="contact-info">
@@ -643,8 +829,8 @@ footer {
       <div class="contact-info">
         <strong>OFİS</strong>
         <p>
-          Mücahitler Mahallesi,<br>
-          Abdulkadir Behçet Caddesi, 27090<br>
+          <br>
+          <br>
           Şehitkamil / Gaziantep
         </p>
       </div>
@@ -655,11 +841,13 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="container footer-content">
     <strong class="logo">STEIN<span> AG</span></strong>
     <span>© 2026 STEIN AG · Tüm hakları saklıdır.</span>
-    <span>Gaziantep / Türkiye</span>
+    <span>Turkey</span>
   </div>
 </footer>
 
@@ -694,3 +882,5 @@ document.addEventListener("keydown", event => {
 
 </body>
 </html>
+
+
